@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { onAuthStateChanged, type User } from 'firebase/auth'
-import { auth } from '../lib/firebase'
+import { doc, getDoc } from 'firebase/firestore'
+import { auth, db } from '../lib/firebase'
 
 export type Role = 'parent' | 'admin' | 'child'
 type State = { user: User | null; role: Role | null; ready: boolean }
@@ -12,7 +13,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!user) return setState({ user: null, role: null, ready: true })
     setState({ user: null, role: null, ready: false })
     const { claims } = await user.getIdTokenResult()
-    const role: Role = claims.admin === true ? 'admin' : claims.role === 'child' ? 'child' : 'parent'
+    let role: Role = claims.role === 'child' ? 'child' : 'parent'
+    if (role === 'parent') {
+      const admin = await getDoc(doc(db, 'admins', user.uid)).catch(() => null)
+      if (admin?.exists()) role = 'admin'
+    }
     setState({ user, role, ready: true })
   }), [])
   return <Ctx.Provider value={state}>{children}</Ctx.Provider>

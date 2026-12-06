@@ -1,29 +1,35 @@
-# Frizaland 🍓 (النسخة الأولى)
+# Frizaland 🍓 — التشغيل من المتصفح فقط
 
-## التشغيل (Node 20 أو أحدث)
-1. `npm install`
-2. في Firebase: أنشئ مشروعا، فعّل Email/Password، وأنشئ Firestore.
-3. انسخ `.env.example` إلى `.env.local` واملأه من إعدادات تطبيق الويب.
-4. نزّل مفتاح Service Account واحفظه باسم `service-account.json` (لا ترفعه إلى GitHub).
-5. إذا كان معرّف مشروعك ليس `frizaland` فعدّله في `wrangler.toml`.
-6. `npx firebase-tools login` ثم `npx firebase-tools deploy --only firestore --project YOUR_ID`
-7. ضع رقم واتساب ومعلومات الدفع في `scripts/seed.ts` ثم `npm run seed`
-8. انسخ `.dev.vars.example` إلى `.dev.vars` وضع فيه المفتاح.
-9. `npm run preview:full` (الأمر `npm run dev` لا يشغّل `/api`).
-10. سجّل حسابا في الموقع ثم `npm run make-admin -- you@example.com` وأعد الدخول.
+## 1. GitHub
+أنشئ مستودعا خاصا (Private) ثم Add file > Upload files، واسحب **محتويات** مجلد frizaland
+(المجلدات `src` و`functions` و`public` مع الملفات). يجب أن يظهر `package.json` في أول صفحة المستودع.
 
-## الصوت (اختياري)
-`pip install edge-tts` ثم `npm run voiceover`. بدونه يستعمل المتصفح صوته الخاص.
+## 2. Firebase (console.firebase.google.com)
+1. أنشئ مشروعا. Authentication > Sign-in method > فعّل Email/Password.
+2. Firestore Database > Create database > Production mode.
+3. Firestore > Rules: امسح الموجود، الصق محتوى `firestore.rules`، ثم Publish.
+4. Project settings > General > أضف تطبيق Web وانسخ القيم.
+5. Project settings > Service accounts > Generate new private key (ملف سري، لا ترفعه إلى GitHub).
 
-## النشر على Cloudflare Pages
-ابن المشروع بـ `npm run build` (أمر البناء)، والمخرج `dist`. أضف متغيرات `VITE_FB_*` وسرّ `FIREBASE_SA`.
-أضف الدومين في Firebase Authentication > Authorized domains.
+## 3. Cloudflare
+Workers & Pages > Create > Pages > Connect to Git > اختر المستودع.
+- Framework preset: Vite (أو Build command: `npm run build` و Output: `dist`)
+- Environment variables:
+  - `NODE_VERSION` = `20` (إعداد على خوادم Cloudflare، لا تثبّت شيئا عندك)
+  - `VITE_FB_API_KEY` و`VITE_FB_AUTH_DOMAIN` و`VITE_FB_PROJECT_ID` و`VITE_FB_APP_ID`
+  - `FB_PROJECT_ID` = معرّف المشروع
+  - `FIREBASE_SA` = محتوى ملف المفتاح كاملا، واختر النوع Secret
 
-## غير موجود بعد
-الألعاب الأخرى، محرر المحتوى والإحصائيات، تغيير كود الطفل وحذفه، إشعارات الوالدين،
-الرسومات الحقيقية، الصوت بالدارجة، باقي المفردات، صفحات FAQ والاتصال.
+بعد النشر: Firebase > Authentication > Settings > Authorized domains > أضف رابط `pages.dev` ودومينك.
 
-## حدود معروفة
-- الطفل يستطيع تقنيا زيادة فراولاته (واحدة في كل طلب) دون لعب.
-- حد عدد الأطفال قد يُتجاوز بطلبات متزامنة.
-- وثائق `rateLimits` تتراكم؛ احذفها دوريا.
+## 4. أول مدير
+1. في الموقع سجّل حسابا ببريدك.
+2. Firebase > Authentication > Users: انسخ User UID.
+3. Firestore > Data > Start collection: اسمها `admins`، و Document ID هو الـ UID، وأضف حقلا مثل `ok` = `true`.
+4. اخرج وادخل من جديد. في لوحة المدير املأ واتساب ومعلومات الدفع واضغط زر الحفظ وتحميل الألعاب.
+
+## ملاحظات
+- الصوت يأتي من المتصفح. يمكنك رفع ملفات MP3 إلى `public/audio` (مثل `color_red_en.mp3`).
+- غير موجود بعد: ألعاب أخرى، محرر المحتوى، حذف الطفل وتغيير كوده، الإشعارات، الرسومات، صوت الدارجة.
+- الطفل يستطيع تقنيا زيادة فراولاته واحدة في كل طلب. حد عدد الأطفال قد يُتجاوز بطلبات متزامنة.
+- احذف وثائق `rateLimits` من حين لآخر.

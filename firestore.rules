@@ -2,8 +2,11 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
     function signedIn() { return request.auth != null; }
-    function isAdmin()  { return signedIn() && request.auth.token.get('admin', false) == true; }
+    function isAdmin()  { return signedIn() && exists(/databases/$(db)/documents/admins/$(request.auth.uid)); }
     function isChild()  { return signedIn() && request.auth.token.get('role', '') == 'child'; }
+
+    // Add admins only from the Firebase console.
+    match /admins/{uid} { allow get: if signedIn() && request.auth.uid == uid; }
 
     match /users/{uid} {
       allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);

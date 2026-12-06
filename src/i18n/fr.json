@@ -23,5 +23,6 @@
   "badCode": "Code incorrect",
   "locked": "Trop d'essais, patiente un peu",
   "tryAgain": "Essaie encore",
-  "next": "Suivant"
+  "next": "Suivant",
+  "saveContent": "Enregistrer et charger les jeux"
 }
