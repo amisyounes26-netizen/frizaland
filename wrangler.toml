@@ -1,0 +1,6 @@
+name = "frizaland"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "dist"
+
+[vars]
+FB_PROJECT_ID = "frizaland"

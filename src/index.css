@@ -1,0 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body { font-family: Cairo, sans-serif; @apply bg-brand-cream text-ink; }
+.btn { @apply rounded-2xl bg-candy px-6 py-3 font-bold text-white disabled:opacity-50; }
+.field { @apply w-full rounded-2xl border-2 border-brand-pink/30 p-3; }
+.card { @apply rounded-3xl bg-white p-4 shadow-soft; }

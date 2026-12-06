@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin()  { return signedIn() && request.auth.token.get('admin', false) == true; }
+    function isChild()  { return signedIn() && request.auth.token.get('role', '') == 'child'; }
+
+    match /users/{uid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create: if signedIn() && !isChild() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['role','status','name','phone','email','createdAt'])
+        && request.resource.data.role == 'parent'
+        && request.resource.data.status == 'pending';
+      allow update: if isAdmin();
+    }
+
+    match /children/{cid} {
+      allow read: if isAdmin() || (signedIn() && (resource.data.parentUid == request.auth.uid || (isChild() && request.auth.uid == cid)));
+      // Created only by the server function. A child may add exactly one strawberry per write.
+      allow update: if isAdmin() || (isChild() && request.auth.uid == cid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['strawberries'])
+        && request.resource.data.strawberries == resource.data.strawberries + 1);
+    }
+
+    match /rides/{id}     { allow read: if signedIn(); allow write: if isAdmin(); }
+    match /settings/{id}  { allow read: if true; allow write: if isAdmin(); }
+    match /adminLogs/{id} { allow read, create: if isAdmin(); }
+    // codes and rateLimits: no client access (everything else is denied by default).
+  }
+}
