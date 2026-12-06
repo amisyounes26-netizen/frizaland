@@ -1,6 +1,9 @@
 name = "frizaland"
-compatibility_date = "2025-01-01"
-pages_build_output_dir = "dist"
+main = "worker.js"
+compatibility_date = "2025-04-01"
+keep_vars = true
 
-[vars]
-FB_PROJECT_ID = "frizaland"
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
