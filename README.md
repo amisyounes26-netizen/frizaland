@@ -4,6 +4,7 @@
 أنشئ مستودعا خاصا (Private) ثم Add file > Upload files، واسحب **محتويات** مجلد frizaland
 (المجلدات `src` و`functions` و`public` مع الملفات). يجب أن يظهر `package.json` في أول صفحة المستودع.
 
+
 ## 2. Firebase (console.firebase.google.com)
 1. أنشئ مشروعا. Authentication > Sign-in method > فعّل Email/Password.
 2. Firestore Database > Create database > Production mode.
