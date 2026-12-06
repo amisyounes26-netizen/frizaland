@@ -19,8 +19,10 @@ service cloud.firestore {
 
     match /children/{cid} {
       allow read: if isAdmin() || (signedIn() && (resource.data.parentUid == request.auth.uid || (isChild() && request.auth.uid == cid)));
-      // Created only by the server function. A child may add exactly one strawberry per write.
-      allow update: if isAdmin() || (isChild() && request.auth.uid == cid
+      // Created only by the server function. The child plays on the parent's session:
+      // an active parent may add exactly one strawberry per write.
+      allow update: if isAdmin() || (signedIn() && resource.data.parentUid == request.auth.uid
+        && get(/databases/$(db)/documents/users/$(request.auth.uid)).data.status == 'active'
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['strawberries'])
         && request.resource.data.strawberries == resource.data.strawberries + 1);
     }

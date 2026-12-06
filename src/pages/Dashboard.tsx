@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { signOut } from 'firebase/auth'
 import { collection, doc, onSnapshot, query, serverTimestamp, setDoc, where, type DocumentData } from 'firebase/firestore'
@@ -68,11 +69,12 @@ export default function Dashboard() {
         <input className="field" maxLength={30} placeholder={t('name')} value={name} onChange={(e) => setName(e.target.value)} />
         <button className="btn" disabled={busy || !name.trim()} onClick={addChild}>+</button>
       </div>
+      {kids.length > 0 && <Link className="btn block text-center" to="/play">🎡 {t('childEntry')}</Link>}
       {msg && <p className="text-brand-red">{msg}</p>}
       {kids.map((k) => (
         <div key={k.id} className="card flex items-center justify-between">
           <div><b>{k.nickname}</b><p>🍓 {k.strawberries} · {t('level')} {levelOf(k.strawberries)}</p></div>
-          <code dir="ltr" className="text-2xl">{k.accessCode}</code>
+          <Link className="btn" to={`/park/${k.id}`}>▶️</Link>
         </div>
       ))}
       {out}

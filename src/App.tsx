@@ -5,8 +5,8 @@ import Landing from './pages/Landing'
 import ParentAuth from './pages/ParentAuth'
 import Dashboard from './pages/Dashboard'
 import Admin from './pages/Admin'
-import CodeLogin from './child/CodeLogin'
-import ParkMap from './child/ParkMap'
+import Profiles from './child/Profiles'
+import Park from './child/Park'
 
 function Guard({ role, to, children }: { role: Role; to: string; children: JSX.Element }) {
   const auth = useAuth()
@@ -30,8 +30,8 @@ export default function App() {
         <Route path="/login" element={<ParentAuth mode="login" />} />
         <Route path="/parent" element={<Guard role="parent" to="/login"><Dashboard /></Guard>} />
         <Route path="/admin" element={<Guard role="admin" to="/login"><Admin /></Guard>} />
-        <Route path="/play" element={<CodeLogin />} />
-        <Route path="/park" element={<Guard role="child" to="/play"><ParkMap /></Guard>} />
+        <Route path="/play" element={<Guard role="parent" to="/login"><Profiles /></Guard>} />
+        <Route path="/park/:id" element={<Guard role="parent" to="/login"><Park /></Guard>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>

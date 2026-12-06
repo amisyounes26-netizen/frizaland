@@ -1,0 +1,45 @@
+.fz-game { position: fixed; inset: 0; z-index: 30; overflow: hidden; background: #ff8fab; user-select: none; touch-action: manipulation; font-family: Cairo, system-ui, sans-serif; }
+.fz-game button { border: 0; cursor: pointer; padding: 0; background: none; font-family: inherit; }
+.fz-world { position: relative; transition: transform 1.1s ease-in-out; }
+.fz-map { display: block; width: 100%; height: 100%; }
+.fz-place, .fz-balloon, .fz-friza { position: absolute; translate: -50% -50%; }
+.fz-place span { display: inline-block; font-size: 34px; background: #fff; border: 4px solid #ff5fa2; border-radius: 50%; width: 68px; height: 68px; line-height: 60px; box-shadow: 0 6px 14px #0004; animation: fz-bob 1.8s ease-in-out infinite; }
+.fz-balloon { font-size: 46px; animation: fz-bob 2.4s ease-in-out infinite; }
+.fz-friza { translate: -50% -85%; transition: left 1.1s ease-in-out, top 1.1s ease-in-out; pointer-events: none; }
+.fz-friza img { width: 100%; display: block; }
+.fz-idle { animation: fz-bob 2s ease-in-out infinite; }
+.fz-walk { animation: fz-step .35s linear infinite; }
+.fz-hud { position: absolute; top: 10px; left: 10px; display: flex; gap: 8px; align-items: center; background: #fffe; border-radius: 22px; padding: 6px 14px 6px 8px; box-shadow: 0 6px 14px #0003; color: #1f1030; }
+.fz-hud img { width: 52px; }
+.fz-hud div { display: flex; flex-direction: column; min-width: 110px; line-height: 1.3; }
+.fz-hud i { height: 8px; border-radius: 8px; background: #ffd6e5; overflow: hidden; }
+.fz-hud em { display: block; height: 100%; background: #ff3b4e; transition: width .5s; }
+.fz-game .fz-round { position: absolute; z-index: 5; width: 56px; height: 56px; border-radius: 50%; background: #fff; font-size: 26px; box-shadow: 0 6px 14px #0003; }
+.fz-exit { top: 10px; right: 10px; }
+.fz-back { top: 10px; left: 10px; }
+.fz-ride { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(#ff3b60, #ffc2d4); animation: fz-zoom .4s ease-out; }
+.fz-top { min-height: 92px; text-align: center; }
+.fz-game .fz-big { font-size: 30px; background: #fff; border-radius: 40px; padding: 8px 30px; box-shadow: 0 6px 0 #c2185b; }
+.fz-score { font-size: 24px; min-height: 32px; }
+.fz-stage { position: relative; container-type: inline-size; }
+.fz-stage img { width: 100%; height: 100%; display: block; border-radius: 24px; }
+.fz-stage-letters { aspect-ratio: 1300 / 1340; width: min(100vw, (100dvh - 150px) * .97); }
+.fz-stage-colors, .fz-stage-numbers { aspect-ratio: 1840 / 1340; width: min(100vw, (100dvh - 150px) * 1.373); }
+.fz-game .fz-spot { position: absolute; translate: -50% -50%; width: 13cqw; height: 13cqw; border-radius: 50%; display: grid; place-items: center; }
+.fz-spot b { font-size: 7cqw; color: #c2185b; }
+.fz-stage-numbers .fz-spot b { background: #fff; border: 3px solid #c2185b; border-radius: 50%; width: 9cqw; height: 9cqw; line-height: 8.4cqw; font-size: 6cqw; }
+.fz-game .fz-yes { box-shadow: 0 0 0 6px #3fb36b, 0 0 28px 10px #fff; animation: fz-step .4s 3; }
+.fz-game .fz-no { box-shadow: 0 0 0 6px #7a1030; animation: fz-shake .3s 2; }
+.fz-fly { position: absolute; left: 50%; top: 45%; font-size: 70px; pointer-events: none; animation: fz-fly 1.1s ease-in forwards; }
+.fz-host { position: absolute; bottom: 4px; left: 4px; width: min(22vw, 150px); pointer-events: none; animation: fz-bob 2s ease-in-out infinite; }
+.fz-win { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #ff3b60ee; animation: fz-zoom .4s; }
+.fz-win img { width: min(60vw, 260px); }
+.fz-win p { font-size: 40px; }
+.fz-game .fz-level { position: absolute; inset: 0; z-index: 20; width: 100%; background: #ff3b60 url(/art/trophy.webp) center / contain no-repeat; animation: fz-zoom .5s; }
+.fz-level strong { position: absolute; top: 11%; left: 0; right: 0; font-size: 44px; color: #c2185b; }
+@keyframes fz-bob { 50% { transform: translateY(-8px); } }
+@keyframes fz-step { 25% { transform: rotate(-6deg) translateY(-6px); } 75% { transform: rotate(6deg) translateY(-6px); } }
+@keyframes fz-shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+@keyframes fz-zoom { from { transform: scale(.6); opacity: 0; } }
+@keyframes fz-fly { to { transform: translate(-45vw, -50vh) scale(.4); opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .fz-game * { animation-duration: .01s !important; animation-iteration-count: 1 !important; } }
